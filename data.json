@@ -1,6 +1,10 @@
 {
-  "updated": "2026-12-29T11:30:00+08:00",
-  "period": { "start": "2026-11-28", "end": "2026-12-27", "label": "Nov 28 – Dec 27, 2026" },
+  "updated": "2026-12-29T12:15:00+08:00",
+  "period": {
+    "start": "2026-11-28",
+    "end": "2026-12-27",
+    "label": "Nov 28 – Dec 27, 2026"
+  },
   "platforms": {
     "facebook": {
       "name": "Facebook",
@@ -9,15 +13,115 @@
       "source": "Meta Business Suite › Insights",
       "profile": "https://www.facebook.com/SureStorePH",
       "metrics": {
-        "views": 121, "viewsChangePct": 404.2, "viewers": 11, "visits": 20,
-        "interactions": 1, "follows": 0, "unfollows": 1,
-        "video3sViews": 3, "watchTimeSec": 64,
-        "viewsFromFollowersPct": 15.7, "viewsFromNonFollowersPct": 84.3
+        "views": 121,
+        "viewsChangePct": 404.2,
+        "viewers": 11,
+        "visits": 20,
+        "interactions": 1,
+        "follows": 0,
+        "unfollows": 1,
+        "video3sViews": 3,
+        "watchTimeSec": 64,
+        "viewsFromFollowersPct": 15.7,
+        "viewsFromNonFollowersPct": 84.3
       },
       "daily": {
-        "views": [0,0,3,0,0,0,0,0,0,0,0,0,0,0,36,0,0,0,2,0,0,0,0,0,0,0,0,0,0,80],
-        "visits": [0,0,4,0,0,0,0,0,0,0,0,0,0,0,3,0,0,0,0,0,0,0,0,0,0,0,0,1,0,12],
-        "interactions": [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1]
+        "views": [
+          0,
+          0,
+          3,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          36,
+          0,
+          0,
+          0,
+          2,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          80
+        ],
+        "visits": [
+          0,
+          0,
+          4,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          3,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          12
+        ],
+        "interactions": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1
+        ]
       }
     },
     "instagram": {
@@ -27,10 +131,79 @@
       "source": "Meta Business Suite › Insights",
       "profile": "https://www.instagram.com/surestoreph/",
       "note": "New account. Its first post went out Dec 28, after this reporting window ends, so every figure is still zero.",
-      "metrics": { "views": 0, "viewsChangePct": 0, "reach": 0, "interactions": 0, "follows": null, "unfollows": null },
+      "metrics": {
+        "views": 0,
+        "viewsChangePct": 0,
+        "reach": 0,
+        "interactions": 0,
+        "follows": null,
+        "unfollows": null
+      },
       "daily": {
-        "views": [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
-        "interactions": [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+        "views": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "interactions": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
       }
     },
     "tiktok": {
@@ -39,45 +212,174 @@
       "status": "not_connected",
       "source": "TikTok Studio › Analytics",
       "profile": "https://vt.tiktok.com/ZSqx6hcJp/?page=TikTokShop",
-      "note": "No numbers yet. TikTok Studio has not been signed in, so nothing could be read from it."
+      "note": "Posts are scheduled in TikTok Studio. Its analytics have not been read into this app yet."
     }
   },
   "times": {
-    "facebook": { "poster": "12:30", "video": "18:00" },
-    "instagram": { "poster": "12:30", "video": "21:00" },
-    "tiktok": { "poster": "12:30", "video": "19:30" }
+    "facebook": {
+      "poster": "12:30",
+      "video": "21:00"
+    },
+    "instagram": {
+      "poster": "12:30",
+      "video": "21:00"
+    },
+    "tiktok": {
+      "poster": "12:30",
+      "video": "19:00"
+    }
   },
   "schedule": [
-    { "date": "2026-12-28", "poster": "Genuine. Guaranteed.", "video": null },
-    { "date": "2026-12-29", "poster": "New year. More space.", "video": "5 signs your memory card is fake" },
-    { "date": "2026-12-30", "poster": "Myth vs Fact", "video": "Storage full na naman?" },
-    { "date": "2026-12-31", "poster": "Which storage do you need?", "video": "Which storage do you need?" },
-    { "date": "2027-01-01", "poster": "More room. Zero deleting.", "video": "Team wireless or team wired?" },
-    { "date": "2027-01-02", "poster": "Sound that means business.", "video": "The 3-2-1 backup rule" },
-    { "date": "2027-01-03", "poster": "Shop us where you shop.", "video": "4 signs your call audio is bad" },
-    { "date": "2027-01-04", "poster": "5 signs your memory card is fake", "video": "Meet the Jabra Evolve 20" },
-    { "date": "2027-01-05", "poster": "Team wireless or team wired?", "video": "microSD vs SD card" },
-    { "date": "2027-01-06", "poster": "Storage full na naman?", "video": "SanDisk Extreme PRO portable SSD" },
-    { "date": "2027-01-07", "poster": "The 3-2-1 backup rule", "video": null, "videoNote": "New video needed" },
-    { "date": "2027-01-08", "poster": "Signs you need better call audio", "video": null, "videoNote": "New video needed" }
+    {
+      "date": "2026-12-28",
+      "poster": "Genuine. Guaranteed.",
+      "video": null
+    },
+    {
+      "date": "2026-12-29",
+      "poster": "New year. More space.",
+      "video": "Meet the Jabra Evolve 20"
+    },
+    {
+      "date": "2026-12-30",
+      "poster": "Myth vs Fact",
+      "video": "5 signs your memory card is fake"
+    },
+    {
+      "date": "2026-12-31",
+      "poster": "Which storage do you need?",
+      "video": "Wireless or wired headset?"
+    },
+    {
+      "date": "2027-01-01",
+      "poster": "More room. Zero deleting.",
+      "video": "Phone storage full?"
+    },
+    {
+      "date": "2027-01-02",
+      "poster": "Sound that means business.",
+      "video": "4 signs your call audio is bad"
+    },
+    {
+      "date": "2027-01-03",
+      "poster": "Shop us where you shop.",
+      "video": "Which storage do you need?"
+    },
+    {
+      "date": "2027-01-04",
+      "poster": "5 signs your memory card is fake",
+      "video": "The 3-2-1 backup rule"
+    },
+    {
+      "date": "2027-01-05",
+      "poster": "Team wireless or team wired?",
+      "video": "microSD vs SD card"
+    },
+    {
+      "date": "2027-01-06",
+      "poster": "Storage full na naman?",
+      "video": "SanDisk Extreme PRO portable SSD"
+    },
+    {
+      "date": "2027-01-07",
+      "poster": "The 3-2-1 backup rule",
+      "video": "Why is your flash drive so slow?"
+    },
+    {
+      "date": "2027-01-08",
+      "poster": "Signs you need better call audio",
+      "video": "What the symbols on a memory card mean"
+    },
+    {
+      "date": "2027-01-09",
+      "poster": null,
+      "video": "3 habits that kill your flash drive"
+    },
+    {
+      "date": "2027-01-10",
+      "poster": null,
+      "video": "One speakerphone for the whole team"
+    },
+    {
+      "date": "2027-01-11",
+      "poster": null,
+      "video": "Just bought a memory card? Do these 3 things"
+    }
   ],
   "automation": {
-    "facebook": { "poster": "scheduled", "video": "scheduled" },
-    "instagram": { "poster": "scheduled", "video": "manual" },
-    "tiktok": { "poster": "manual", "video": "manual" }
+    "facebook": {
+      "poster": "scheduled",
+      "video": "scheduled"
+    },
+    "instagram": {
+      "poster": "scheduled",
+      "video": "manual"
+    },
+    "tiktok": {
+      "poster": "scheduled",
+      "video": "scheduled"
+    }
   },
   "links": [
-    { "group": "Manage", "label": "Facebook scheduled posts", "url": "https://business.facebook.com/latest/posts/scheduled_posts?asset_id=101319758281898&business_id=109781245184897" },
-    { "group": "Manage", "label": "Facebook insights", "url": "https://business.facebook.com/latest/insights/overview?asset_id=101319758281898&business_id=109781245184897" },
-    { "group": "Manage", "label": "Create Facebook reel", "url": "https://business.facebook.com/latest/reels_composer?asset_id=101319758281898&business_id=109781245184897" },
-    { "group": "Manage", "label": "Instagram insights", "url": "https://business.facebook.com/latest/insights/overview?asset_id=17841452925055231&business_id=744574401172526" },
-    { "group": "Manage", "label": "Instagram content", "url": "https://business.facebook.com/latest/posts/published_posts?asset_id=17841452925055231&business_id=744574401172526" },
-    { "group": "Manage", "label": "TikTok Studio upload", "url": "https://www.tiktok.com/tiktokstudio/upload" },
-    { "group": "Manage", "label": "TikTok Studio analytics", "url": "https://www.tiktok.com/tiktokstudio/analytics" },
-    { "group": "Profiles", "label": "Facebook Page", "url": "https://www.facebook.com/SureStorePH" },
-    { "group": "Profiles", "label": "Instagram @surestoreph", "url": "https://www.instagram.com/surestoreph/" },
-    { "group": "Shops", "label": "Shopee", "url": "https://shopee.ph/surestoreph" },
-    { "group": "Shops", "label": "Lazada", "url": "https://www.lazada.com.ph/shop/sure-store" },
-    { "group": "Shops", "label": "TikTok Shop", "url": "https://vt.tiktok.com/ZSqx6hcJp/?page=TikTokShop" }
+    {
+      "group": "Manage",
+      "label": "Facebook scheduled posts",
+      "url": "https://business.facebook.com/latest/posts/scheduled_posts?asset_id=101319758281898&business_id=109781245184897"
+    },
+    {
+      "group": "Manage",
+      "label": "Facebook insights",
+      "url": "https://business.facebook.com/latest/insights/overview?asset_id=101319758281898&business_id=109781245184897"
+    },
+    {
+      "group": "Manage",
+      "label": "Create Facebook reel",
+      "url": "https://business.facebook.com/latest/reels_composer?asset_id=101319758281898&business_id=109781245184897"
+    },
+    {
+      "group": "Manage",
+      "label": "Instagram insights",
+      "url": "https://business.facebook.com/latest/insights/overview?asset_id=17841452925055231&business_id=744574401172526"
+    },
+    {
+      "group": "Manage",
+      "label": "Instagram content",
+      "url": "https://business.facebook.com/latest/posts/published_posts?asset_id=17841452925055231&business_id=744574401172526"
+    },
+    {
+      "group": "Manage",
+      "label": "TikTok Studio upload",
+      "url": "https://www.tiktok.com/tiktokstudio/upload"
+    },
+    {
+      "group": "Manage",
+      "label": "TikTok Studio analytics",
+      "url": "https://www.tiktok.com/tiktokstudio/analytics"
+    },
+    {
+      "group": "Profiles",
+      "label": "Facebook Page",
+      "url": "https://www.facebook.com/SureStorePH"
+    },
+    {
+      "group": "Profiles",
+      "label": "Instagram @surestoreph",
+      "url": "https://www.instagram.com/surestoreph/"
+    },
+    {
+      "group": "Shops",
+      "label": "Shopee",
+      "url": "https://shopee.ph/surestoreph"
+    },
+    {
+      "group": "Shops",
+      "label": "Lazada",
+      "url": "https://www.lazada.com.ph/shop/sure-store"
+    },
+    {
+      "group": "Shops",
+      "label": "TikTok Shop",
+      "url": "https://vt.tiktok.com/ZSqx6hcJp/?page=TikTokShop"
+    }
   ]
 }
