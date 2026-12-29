@@ -1,0 +1,14 @@
+{
+  "name": "SureStore Social Hub",
+  "short_name": "Social Hub",
+  "description": "One place for Sure Store's Facebook, Instagram and TikTok schedule and analytics.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f5f6f8",
+  "theme_color": "#14213d",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }
+  ]
+}

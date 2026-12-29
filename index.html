@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SureStore Social Hub</title>
+<meta name="description" content="Sure Store's Facebook, Instagram and TikTok schedule and analytics in one place.">
+<meta name="theme-color" content="#14213d">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<style>
+:root{
+  --bg:#f5f6f8;--panel:#fff;--fg:#14213d;--muted:#5d6779;--line:#e2e5ea;--accent:#e63946;
+  --fb:#1877f2;--ig:#c13584;--tt:#111;--ok:#17804a;--warn:#a15c00;--okbg:#e4f5ea;--warnbg:#fdf0d9;--idle:#eceef2;
+}
+@media (prefers-color-scheme:dark){:root{
+  --bg:#0f1420;--panel:#182030;--fg:#eef1f6;--muted:#9aa5b8;--line:#2a3448;--accent:#ff6b76;
+  --fb:#5b9dff;--ig:#e77bb8;--tt:#e9ecf2;--ok:#5fd493;--warn:#f1b757;--okbg:#153524;--warnbg:#3b2c10;--idle:#222c3e;
+}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-text-size-adjust:100%}
+header{background:#14213d;color:#fff;padding:calc(14px + env(safe-area-inset-top)) 16px 0}
+.bar{max-width:1040px;margin:0 auto;display:flex;align-items:center;gap:12px}
+.bar img{width:40px;height:40px;border-radius:10px;background:#fff}
+.bar h1{font-size:18px;margin:0;font-weight:650;letter-spacing:.2px}
+.bar p{margin:0;font-size:12.5px;opacity:.75}
+.bar .sp{flex:1}
+#install{display:none;background:var(--accent);color:#fff;border:0;border-radius:8px;padding:8px 12px;font:inherit;font-weight:600;cursor:pointer}
+nav{max-width:1040px;margin:12px auto 0;display:flex;gap:4px;overflow-x:auto}
+nav button{background:none;border:0;color:#fff;opacity:.7;font:inherit;font-weight:600;padding:10px 14px;border-bottom:3px solid transparent;cursor:pointer;white-space:nowrap}
+nav button[aria-selected=true]{opacity:1;border-color:var(--accent)}
+nav button:focus-visible,#install:focus-visible,a:focus-visible{outline:2px solid #fff;outline-offset:2px}
+main{max-width:1040px;margin:0 auto;padding:16px 16px calc(32px + env(safe-area-inset-bottom))}
+h2{font-size:16px;margin:22px 0 10px}
+.lead{font-size:16px;margin:4px 0 14px}
+.muted{color:var(--muted)}
+.small{font-size:12.5px}
+.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px}
+.kpi b{display:block;font-size:26px;font-weight:650;font-variant-numeric:tabular-nums;line-height:1.15}
+.kpi span{font-size:12.5px;color:var(--muted)}
+.kpi em{font-style:normal;font-size:12.5px;font-weight:600;color:var(--ok)}
+.plat{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.plat h3{margin:0 0 2px;font-size:15px;display:flex;align-items:center;gap:8px}
+.dot{width:10px;height:10px;border-radius:50%;display:inline-block}
+.pill{display:inline-block;font-size:11.5px;font-weight:650;border-radius:99px;padding:2px 9px;white-space:nowrap}
+.pill.ok{background:var(--okbg);color:var(--ok)}
+.pill.warn{background:var(--warnbg);color:var(--warn)}
+.pill.idle{background:var(--idle);color:var(--muted)}
+dl{display:grid;grid-template-columns:1fr auto;gap:4px 12px;margin:10px 0 0}
+dt{color:var(--muted)}dd{margin:0;font-weight:600;font-variant-numeric:tabular-nums;text-align:right}
+.chart{position:relative;min-height:190px}
+.chart svg{display:block;width:100%;height:190px}
+.chart text{font-size:11px;fill:var(--muted)}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12.5px;color:var(--muted);margin-top:6px}
+.tip{position:absolute;pointer-events:none;background:var(--fg);color:var(--bg);font-size:12px;padding:5px 8px;border-radius:6px;transform:translate(-50%,-110%);white-space:nowrap;display:none}
+.tw{overflow-x:auto;background:var(--panel);border:1px solid var(--line);border-radius:12px}
+table{border-collapse:collapse;width:100%;min-width:640px}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:12px;color:var(--muted);font-weight:650;text-transform:uppercase;letter-spacing:.4px}
+tr:last-child td{border-bottom:0}
+tr.today td{background:color-mix(in srgb,var(--accent) 9%,transparent)}
+td .t{font-weight:600}
+.st{display:flex;flex-direction:column;gap:4px;align-items:flex-start}
+.links{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.links a{display:block;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px 14px;color:var(--fg);text-decoration:none;font-weight:600}
+.links a:hover{border-color:var(--accent)}
+.links a:focus-visible{outline-color:var(--accent)}
+.note{background:var(--warnbg);color:var(--warn);border-radius:10px;padding:10px 12px;font-size:13.5px;margin-top:12px}
+section[hidden]{display:none}
+footer{max-width:1040px;margin:0 auto;padding:0 16px 28px;color:var(--muted);font-size:12.5px}
+</style>
+</head>
+<body>
+<header>
+  <div class="bar">
+    <img src="icons/icon-192.png" alt="">
+    <div><h1>SureStore Social Hub</h1><p id="updated">Loading…</p></div>
+    <span class="sp"></span>
+    <button id="install" type="button">Install app</button>
+  </div>
+  <nav role="tablist" aria-label="Sections">
+    <button role="tab" data-tab="overview" aria-selected="true">Overview</button>
+    <button role="tab" data-tab="schedule" aria-selected="false">Schedule</button>
+    <button role="tab" data-tab="analytics" aria-selected="false">Analytics</button>
+    <button role="tab" data-tab="links" aria-selected="false">Links</button>
+  </nav>
+</header>
+<main>
+  <section id="overview">
+    <p class="lead" id="lead"></p>
+    <div class="grid" id="kpis"></div>
+    <h2>Today</h2>
+    <div class="tw"><table id="todayTable"></table></div>
+    <h2>Accounts</h2>
+    <div class="plat" id="accounts"></div>
+  </section>
+  <section id="schedule" hidden>
+    <p class="lead">One poster and one video per day, the same piece on every platform, each at its own time (Philippine time).</p>
+    <div class="tw"><table id="schedTable"></table></div>
+    <p class="small muted">"Scheduled" means the platform will publish it on its own. "By hand" means someone has to post it at that time.</p>
+  </section>
+  <section id="analytics" hidden>
+    <p class="lead" id="period"></p>
+    <div class="card">
+      <strong>Daily views by platform</strong>
+      <div class="chart" id="chart"><div class="tip" id="tip"></div></div>
+      <div class="legend" id="legend"></div>
+    </div>
+    <h2>By platform</h2>
+    <div class="plat" id="platDetail"></div>
+  </section>
+  <section id="links" hidden>
+    <div id="linkGroups"></div>
+  </section>
+</main>
+<footer id="foot"></footer>
+<script>
+(() => {
+  const $ = (s) => document.querySelector(s);
+  const el = (tag, props = {}, kids = []) => {
+    const n = Object.assign(document.createElement(tag), props);
+    for (const k of [].concat(kids)) n.append(k);
+    return n;
+  };
+  const COLORS = { facebook: 'var(--fb)', instagram: 'var(--ig)', tiktok: 'var(--tt)' };
+  const ORDER = ['facebook', 'instagram', 'tiktok'];
+  const nf = new Intl.NumberFormat('en-PH');
+  const num = (v) => (v === null || v === undefined ? '–' : nf.format(v));
+  const safeUrl = (u) => (/^https?:\/\//.test(u) ? u : '#');
+  // Dates in data.json are calendar days in Philippine time.
+  const phToday = () => new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Manila' }).format(new Date());
+  const phNowMin = () => {
+    const p = new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Manila', hour: '2-digit', minute: '2-digit', hour12: false }).format(new Date());
+    const [h, m] = p.split(':').map(Number);
+    return h * 60 + m;
+  };
+  const dayLabel = (iso, opts = { weekday: 'short', month: 'short', day: 'numeric' }) =>
+    new Intl.DateTimeFormat('en-PH', { ...opts, timeZone: 'UTC' }).format(new Date(iso + 'T00:00:00Z'));
+  const t12 = (hhmm) => {
+    const [h, m] = hhmm.split(':').map(Number);
+    return `${((h + 11) % 12) + 1}:${String(m).padStart(2, '0')} ${h < 12 ? 'AM' : 'PM'}`;
+  };
+
+  // Tabs
+  const tabs = [...document.querySelectorAll('nav button')];
+  const show = (id) => {
+    tabs.forEach((b) => b.setAttribute('aria-selected', String(b.dataset.tab === id)));
+    document.querySelectorAll('main > section').forEach((s) => (s.hidden = s.id !== id));
+    history.replaceState(null, '', '#' + id);
+    if (id === 'analytics' && window.__draw) window.__draw();
+  };
+  tabs.forEach((b) => b.addEventListener('click', () => show(b.dataset.tab)));
+
+  // Status of one slot (poster or video) on one platform for one day.
+  const slotStatus = (data, day, plat, kind) => {
+    const title = kind === 'poster' ? day.poster : day.video;
+    if (!title) return null;
+    const mode = data.automation[plat][kind];
+    const time = data.times[plat][kind];
+    const today = phToday();
+    const [h, m] = time.split(':').map(Number);
+    const past = day.date < today || (day.date === today && phNowMin() >= h * 60 + m);
+    if (mode === 'scheduled') return past ? { cls: 'ok', text: 'Published' } : { cls: 'ok', text: 'Scheduled ' + t12(time) };
+    return past ? { cls: 'idle', text: 'By hand – was due ' + t12(time) } : { cls: 'warn', text: 'By hand ' + t12(time) };
+  };
+  const pill = (s) => el('span', { className: 'pill ' + s.cls, textContent: s.text });
+
+  const render = (data) => {
+    const P = data.platforms;
+    const upd = new Date(data.updated);
+    $('#updated').textContent = 'Numbers read ' + new Intl.DateTimeFormat('en-PH', { dateStyle: 'medium', timeStyle: 'short', timeZone: 'Asia/Manila' }).format(upd);
+
+    // Overview KPIs: totals across the platforms that reported numbers.
+    const withData = ORDER.filter((k) => P[k].metrics);
+    const total = (f) => withData.reduce((a, k) => a + (P[k].metrics[f] || 0), 0);
+    const views = total('views'), inter = total('interactions');
+    const netFollows = withData.reduce((a, k) => a + ((P[k].metrics.follows || 0) - (P[k].metrics.unfollows || 0)), 0);
+    const today = phToday();
+    const upcoming = data.schedule.filter((d) => d.date >= today);
+    const posts = upcoming.reduce((a, d) => a + (d.poster ? 1 : 0) + (d.video ? 1 : 0), 0);
+    const missing = ORDER.filter((k) => !P[k].metrics).map((k) => P[k].name);
+    $('#lead').textContent = `${num(views)} views and ${num(inter)} interaction${inter === 1 ? '' : 's'} across ${withData.map((k) => P[k].name).join(' and ')} in the last 30 days` +
+      (missing.length ? `; ${missing.join(', ')} is not connected yet.` : '.');
+    const kp = (value, label, extra) => el('div', { className: 'card kpi' }, [el('b', { textContent: value }), el('span', { textContent: label }), ...(extra ? [el('br'), el('em', { textContent: extra })] : [])]);
+    const fbc = P.facebook.metrics && P.facebook.metrics.viewsChangePct;
+    $('#kpis').replaceChildren(
+      kp(num(views), 'Views, ' + data.period.label, fbc ? `Facebook +${fbc}% vs the 30 days before` : ''),
+      kp(num(inter), 'Content interactions'),
+      kp((netFollows > 0 ? '+' : '') + num(netFollows), 'Net follows'),
+      kp(num(posts), 'Pieces left on the calendar'),
+    );
+
+    // Today
+    const row = data.schedule.find((d) => d.date === today);
+    const tt = $('#todayTable');
+    tt.replaceChildren();
+    if (!row) {
+      tt.append(el('tr', {}, el('td', { className: 'muted', textContent: 'Nothing on the calendar for today.' })));
+    } else {
+      tt.append(el('tr', {}, [el('th', { textContent: 'Piece' }), ...ORDER.map((k) => el('th', { textContent: P[k].name }))]));
+      for (const kind of ['poster', 'video']) {
+        const title = kind === 'poster' ? row.poster : row.video;
+        if (!title) continue;
+        tt.append(el('tr', {}, [
+          el('td', {}, [el('div', { className: 't', textContent: title }), el('div', { className: 'small muted', textContent: kind === 'poster' ? 'Poster' : 'Video' })]),
+          ...ORDER.map((k) => el('td', {}, pill(slotStatus(data, row, k, kind)))),
+        ]));
+      }
+    }
+
+    // Account cards (overview) and detail cards (analytics)
+    const stat = (k) => P[k].status === 'connected' ? { cls: 'ok', text: 'Numbers available' } : { cls: 'warn', text: 'Not connected' };
+    const head = (k) => el('h3', {}, [el('span', { className: 'dot', style: 'background:' + COLORS[k] }), P[k].name, pill(stat(k))]);
+    const defs = (pairs) => el('dl', {}, pairs.flatMap(([a, b]) => [el('dt', { textContent: a }), el('dd', { textContent: b })]));
+    const mmss = (s) => `${Math.floor(s / 60)}m ${s % 60}s`;
+    $('#accounts').replaceChildren(...ORDER.map((k) => {
+      const p = P[k], m = p.metrics;
+      return el('div', { className: 'card' }, [
+        head(k), el('div', { className: 'small muted', textContent: p.handle }),
+        m ? defs([['Views', num(m.views)], ['Interactions', num(m.interactions)]]) : '',
+        p.note ? el('div', { className: 'note', textContent: p.note }) : '',
+      ]);
+    }));
+    $('#platDetail').replaceChildren(...ORDER.map((k) => {
+      const p = P[k], m = p.metrics;
+      const rows = !m ? [] : k === 'facebook'
+        ? [['Views', num(m.views)], ['Viewers', num(m.viewers)], ['Page visits', num(m.visits)], ['Content interactions', num(m.interactions)],
+           ['Follows', num(m.follows)], ['Unfollows', num(m.unfollows)], ['3-second video views', num(m.video3sViews)], ['Watch time', mmss(m.watchTimeSec)],
+           ['Views from non-followers', m.viewsFromNonFollowersPct + '%']]
+        : [['Views', num(m.views)], ['Reach', num(m.reach)], ['Content interactions', num(m.interactions)], ['Follows', num(m.follows)], ['Unfollows', num(m.unfollows)]];
+      return el('div', { className: 'card' }, [
+        head(k), el('div', { className: 'small muted', textContent: 'Source: ' + p.source }),
+        m ? defs(rows) : '', p.note ? el('div', { className: 'note', textContent: p.note }) : '',
+      ]);
+    }));
+    $('#period').textContent = 'Last 30 days: ' + data.period.label + '. Views are the number of times content was shown.';
+
+    // Schedule
+    const st = $('#schedTable');
+    st.replaceChildren(el('tr', {}, [el('th', { textContent: 'Date' }), el('th', { textContent: 'Poster / video' }), ...ORDER.map((k) => el('th', { textContent: P[k].name }))]));
+    for (const d of data.schedule) {
+      const cell = (k) => el('td', {}, el('div', { className: 'st' }, ['poster', 'video'].map((kind) => slotStatus(data, d, k, kind)).filter(Boolean).map(pill)));
+      st.append(el('tr', { className: d.date === today ? 'today' : '' }, [
+        el('td', {}, [el('div', { className: 't', textContent: dayLabel(d.date) }), d.date === today ? el('div', { className: 'small muted', textContent: 'Today' }) : '']),
+        el('td', {}, [
+          el('div', { className: 't', textContent: d.poster || '–' }),
+          el('div', { className: d.video ? '' : 'muted', textContent: d.video || d.videoNote || 'No video' }),
+        ]),
+        ...ORDER.map(cell),
+      ]));
+    }
+
+    // Links
+    const groups = [...new Set(data.links.map((l) => l.group))];
+    $('#linkGroups').replaceChildren(...groups.flatMap((g) => [
+      el('h2', { textContent: g }),
+      el('div', { className: 'links' }, data.links.filter((l) => l.group === g).map((l) => el('a', { href: safeUrl(l.url), target: '_blank', rel: 'noopener', textContent: l.label }))),
+    ]));
+
+    $('#foot').textContent = 'Figures are copied from each platform\u2019s own insights page at the time shown at the top; they do not update on their own.';
+
+    // Chart: grouped daily bars, one colour per platform.
+    const series = ORDER.filter((k) => P[k].daily && P[k].daily.views).map((k) => ({ k, name: P[k].name, v: P[k].daily.views }));
+    $('#legend').replaceChildren(...series.map((s) => el('span', {}, [el('span', { className: 'dot', style: 'background:' + COLORS[s.k] }), ' ' + s.name])),
+      ...ORDER.filter((k) => !P[k].daily).map((k) => el('span', { textContent: P[k].name + ': no data' })));
+    const start = new Date(data.period.start + 'T00:00:00Z');
+    const dateAt = (i) => new Date(start.getTime() + i * 864e5).toISOString().slice(0, 10);
+    window.__draw = () => {
+      const box = $('#chart'), tip = $('#tip');
+      const W = box.clientWidth, H = 190;
+      if (!W) return;
+      const n = series[0].v.length, max = Math.max(1, ...series.flatMap((s) => s.v));
+      const L = 30, R = 6, T = 10, B = 24, bw = (W - L - R) / n, y = (v) => T + (H - T - B) * (1 - v / max);
+      const NS = 'http://www.w3.org/2000/svg';
+      const s = (tag, attrs) => { const e = document.createElementNS(NS, tag); for (const a in attrs) e.setAttribute(a, attrs[a]); return e; };
+      const svg = s('svg', { viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': 'Daily views by platform over the last 30 days' });
+      for (const g of [0, max / 2, max]) {
+        svg.append(s('line', { x1: L, x2: W - R, y1: y(g), y2: y(g), stroke: 'var(--line)' }));
+        const t = s('text', { x: L - 6, y: y(g) + 4, 'text-anchor': 'end' }); t.textContent = Math.round(g); svg.append(t);
+      }
+      const step = Math.ceil(n / Math.max(2, Math.floor((W - L - R) / 70)));
+      for (let i = 0; i < n; i++) {
+        if (i % step === 0) { const t = s('text', { x: L + bw * (i + 0.5), y: H - 6, 'text-anchor': 'middle' }); t.textContent = dayLabel(dateAt(i), { month: 'short', day: 'numeric' }); svg.append(t); }
+        const w = Math.max(1, (bw * 0.8) / series.length);
+        series.forEach((se, j) => {
+          const v = se.v[i]; if (!v) return;
+          svg.append(s('rect', { x: L + bw * i + bw * 0.1 + j * w, y: y(v), width: w, height: y(0) - y(v), rx: 2, style: 'fill:' + COLORS[se.k] }));
+        });
+        const hit = s('rect', { x: L + bw * i, y: T, width: bw, height: H - T - B, fill: 'transparent' });
+        const on = () => { tip.textContent = dayLabel(dateAt(i), { month: 'short', day: 'numeric' }) + ': ' + series.map((se) => `${se.name} ${num(se.v[i])}`).join(', '); tip.style.display = 'block'; tip.style.left = Math.min(W - 90, Math.max(90, L + bw * (i + 0.5))) + 'px'; tip.style.top = T + 14 + 'px'; };
+        hit.addEventListener('pointerenter', on); hit.addEventListener('pointerdown', on);
+        svg.append(hit);
+      }
+      svg.addEventListener('pointerleave', () => (tip.style.display = 'none'));
+      box.querySelector('svg')?.remove();
+      box.prepend(svg);
+    };
+    window.addEventListener('resize', window.__draw);
+    const start0 = location.hash.slice(1);
+    if (tabs.some((b) => b.dataset.tab === start0)) show(start0);
+  };
+
+  fetch('data.json', { cache: 'no-cache' })
+    .then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); })
+    .then(render)
+    .catch(() => { $('#updated').textContent = 'Could not load the numbers'; $('#lead').textContent = 'The data file did not load. Check the connection and reload.'; });
+
+  // Install prompt and offline support
+  let deferred;
+  window.addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); deferred = e; $('#install').style.display = 'block'; });
+  $('#install').addEventListener('click', async () => { if (!deferred) return; deferred.prompt(); await deferred.userChoice; deferred = null; $('#install').style.display = 'none'; });
+  window.addEventListener('appinstalled', () => ($('#install').style.display = 'none'));
+  if ('serviceWorker' in navigator && location.protocol !== 'file:') navigator.serviceWorker.register('sw.js');
+})();
+</script>
+</body>
+</html>
